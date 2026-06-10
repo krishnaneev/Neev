@@ -1,1 +1,563 @@
-home page  new files
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sample Page</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ── Variables ── */
+    :root {
+      --primary:   #4f46e5;
+      --secondary: #7c3aed;
+      --accent:    #06b6d4;
+      --dark:      #0f0e17;
+      --light:     #f8f7ff;
+      --card-bg:   #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      scroll-behavior: smooth;
+    }
+
+    /* ── Navbar ── */
+    .navbar {
+      background: var(--dark) !important;
+      padding: 1rem 2rem;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--accent) !important;
+      letter-spacing: 1px;
+    }
+    .nav-link {
+      color: #ccc !important;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    .nav-link:hover { color: var(--accent) !important; }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--dark) 0%, #1e1b4b 50%, #312e81 100%);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(79,70,229,0.3) 0%, transparent 70%);
+      top: -100px; right: -100px;
+      border-radius: 50%;
+      animation: pulse 4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50%       { transform: scale(1.1); opacity: 1; }
+    }
+    .hero-title {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.1;
+    }
+    .hero-title span {
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-subtitle {
+      color: #a5b4fc;
+      font-size: 1.2rem;
+      margin: 1.5rem 0 2rem;
+      font-weight: 300;
+    }
+    .btn-hero {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border: none;
+      padding: 0.85rem 2.2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      color: #fff;
+      font-size: 1rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .btn-hero:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(79,70,229,0.5);
+      color: #fff;
+    }
+
+    /* ── Counter Banner ── */
+    .counter-section {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      padding: 3rem 0;
+    }
+    .counter-item { text-align: center; }
+    .counter-num {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #fff;
+      display: block;
+    }
+    .counter-label {
+      color: #c7d2fe;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* ── Cards ── */
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .section-title span { color: var(--primary); }
+    .section-sub {
+      text-align: center;
+      color: #6b7280;
+      margin-bottom: 3rem;
+    }
+    .feature-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      transition: transform 0.3s, box-shadow 0.3s;
+      height: 100%;
+      border: 1px solid #e5e7eb;
+    }
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(79,70,229,0.12);
+    }
+    .icon-box {
+      width: 60px; height: 60px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.2rem;
+    }
+    .icon-box i { font-size: 1.6rem; color: #fff; }
+    .feature-card h5 {
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+    .feature-card p { color: #6b7280; font-size: 0.92rem; }
+
+    /* ── Accordion ── */
+    .accordion-button:not(.collapsed) {
+      background: var(--primary);
+      color: #fff;
+    }
+    .accordion-button:focus { box-shadow: none; }
+
+    /* ── Form ── */
+    .contact-section {
+      background: var(--dark);
+      padding: 5rem 0;
+    }
+    .contact-section .section-title,
+    .contact-section .section-sub { color: #fff; }
+    .contact-section .section-sub { color: #a5b4fc; }
+    .form-control {
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      border: 1px solid #d1d5db;
+      font-size: 0.95rem;
+    }
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79,70,229,0.15);
+    }
+    .btn-submit {
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border: none;
+      color: #fff;
+      padding: 0.8rem 2rem;
+      border-radius: 10px;
+      font-weight: 600;
+      width: 100%;
+      transition: opacity 0.3s;
+    }
+    .btn-submit:hover { opacity: 0.9; color: #fff; }
+
+    /* ── Toast ── */
+    #toast-box {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      z-index: 9999;
+    }
+    .toast-msg {
+      background: var(--primary);
+      color: #fff;
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(79,70,229,0.4);
+      font-weight: 500;
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: #0f0e17;
+      color: #9ca3af;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.88rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+
+    /* ── Scroll Top ── */
+    #scrollTop {
+      position: fixed;
+      bottom: 2rem; left: 2rem;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(79,70,229,0.4);
+      transition: transform 0.2s;
+      z-index: 999;
+    }
+    #scrollTop:hover { transform: scale(1.1); }
+
+    /* ── Animations ── */
+    .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navbar ── -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">⚡ MyBrand</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto gap-2">
+          <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <section class="hero" id="home">
+    <div class="container position-relative">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <p class="text-uppercase text-cyan-400 fw-semibold mb-2" style="color:var(--accent);letter-spacing:2px;font-size:.85rem;">
+            Welcome to the Future
+          </p>
+          <h1 class="hero-title">Build Amazing<br><span>Web Experiences</span></h1>
+          <p class="hero-subtitle">HTML · CSS · Bootstrap · JavaScript · jQuery — all in one file.</p>
+          <div class="d-flex gap-3 flex-wrap">
+            <button class="btn-hero" id="heroBtn">Get Started <i class="bi bi-arrow-right"></i></button>
+            <button class="btn btn-outline-light rounded-pill px-4" id="learnMore">Learn More</button>
+          </div>
+        </div>
+        <div class="col-lg-5 text-center mt-5 mt-lg-0">
+          <div style="font-size:10rem;filter:drop-shadow(0 0 40px rgba(79,70,229,.6))">🚀</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Counters ── -->
+  <section class="counter-section">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-6 col-md-3 counter-item">
+          <span class="counter-num" data-target="250">0</span>
+          <span class="counter-label">Projects Done</span>
+        </div>
+        <div class="col-6 col-md-3 counter-item">
+          <span class="counter-num" data-target="120">0</span>
+          <span class="counter-label">Happy Clients</span>
+        </div>
+        <div class="col-6 col-md-3 counter-item">
+          <span class="counter-num" data-target="15">0</span>
+          <span class="counter-label">Awards Won</span>
+        </div>
+        <div class="col-6 col-md-3 counter-item">
+          <span class="counter-num" data-target="5">0</span>
+          <span class="counter-label">Years Experience</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Features ── -->
+  <section class="py-5 mt-3" id="features">
+    <div class="container py-4">
+      <h2 class="section-title fade-in">Why Choose <span>Us?</span></h2>
+      <p class="section-sub fade-in">Everything you need in a single, clean package.</p>
+      <div class="row g-4">
+        <div class="col-md-4 fade-in">
+          <div class="feature-card">
+            <div class="icon-box"><i class="bi bi-lightning-charge-fill"></i></div>
+            <h5>Blazing Fast</h5>
+            <p>Optimized code that loads in milliseconds, keeping your users happy and engaged.</p>
+          </div>
+        </div>
+        <div class="col-md-4 fade-in">
+          <div class="feature-card">
+            <div class="icon-box"><i class="bi bi-shield-check"></i></div>
+            <h5>Secure by Default</h5>
+            <p>Built with security best practices so your data and users are always protected.</p>
+          </div>
+        </div>
+        <div class="col-md-4 fade-in">
+          <div class="feature-card">
+            <div class="icon-box"><i class="bi bi-phone"></i></div>
+            <h5>Fully Responsive</h5>
+            <p>Looks perfect on every screen — from mobile phones to ultra-wide monitors.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- jQuery Filter Buttons -->
+      <div class="text-center mt-5 mb-3">
+        <button class="btn btn-outline-primary me-2 filter-btn active" data-filter="all">All</button>
+        <button class="btn btn-outline-primary me-2 filter-btn" data-filter="design">Design</button>
+        <button class="btn btn-outline-primary me-2 filter-btn" data-filter="dev">Dev</button>
+        <button class="btn btn-outline-primary filter-btn" data-filter="seo">SEO</button>
+      </div>
+      <div class="row g-3" id="portfolioGrid">
+        <div class="col-sm-6 col-md-3 portfolio-item" data-cat="design">
+          <div class="feature-card text-center"><div class="icon-box mx-auto"><i class="bi bi-palette"></i></div><h6>UI Design</h6></div>
+        </div>
+        <div class="col-sm-6 col-md-3 portfolio-item" data-cat="dev">
+          <div class="feature-card text-center"><div class="icon-box mx-auto"><i class="bi bi-code-slash"></i></div><h6>Web Dev</h6></div>
+        </div>
+        <div class="col-sm-6 col-md-3 portfolio-item" data-cat="seo">
+          <div class="feature-card text-center"><div class="icon-box mx-auto"><i class="bi bi-graph-up-arrow"></i></div><h6>SEO Boost</h6></div>
+        </div>
+        <div class="col-sm-6 col-md-3 portfolio-item" data-cat="design">
+          <div class="feature-card text-center"><div class="icon-box mx-auto"><i class="bi bi-vector-pen"></i></div><h6>Branding</h6></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ Accordion ── -->
+  <section class="py-5 bg-white" id="faq">
+    <div class="container py-3" style="max-width:750px">
+      <h2 class="section-title fade-in">Frequently Asked <span>Questions</span></h2>
+      <p class="section-sub fade-in">Quick answers to common questions.</p>
+      <div class="accordion" id="faqAccordion">
+        <div class="accordion-item border-0 mb-2 rounded shadow-sm">
+          <h2 class="accordion-header">
+            <button class="accordion-button rounded fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+              What technologies are used in this page?
+            </button>
+          </h2>
+          <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+            <div class="accordion-body text-muted">HTML5, CSS3, Bootstrap 5, Vanilla JavaScript, and jQuery — all packed in a single <code>.html</code> file. No build tools required!</div>
+          </div>
+        </div>
+        <div class="accordion-item border-0 mb-2 rounded shadow-sm">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed rounded fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+              Can I host this on GitHub Pages?
+            </button>
+          </h2>
+          <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body text-muted">Absolutely! Just push this file as <code>index.html</code> to your repo and enable GitHub Pages under Settings → Pages → select branch → Save.</div>
+          </div>
+        </div>
+        <div class="accordion-item border-0 rounded shadow-sm">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed rounded fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+              Is jQuery still relevant in 2025?
+            </button>
+          </h2>
+          <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body text-muted">Yes! jQuery is still widely used for DOM manipulation, AJAX calls, and animations in many production projects.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contact Form ── -->
+  <section class="contact-section" id="contact">
+    <div class="container" style="max-width:600px">
+      <h2 class="section-title fade-in">Get In <span style="color:var(--accent)">Touch</span></h2>
+      <p class="section-sub fade-in">Fill in the form and we'll get back to you soon.</p>
+      <div class="bg-white rounded-4 p-4 shadow-lg fade-in">
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Full Name</label>
+          <input type="text" id="nameInput" class="form-control" placeholder="John Doe"/>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Email Address</label>
+          <input type="email" id="emailInput" class="form-control" placeholder="john@example.com"/>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Message</label>
+          <textarea id="msgInput" class="form-control" rows="4" placeholder="Write your message..."></textarea>
+        </div>
+        <button class="btn btn-submit" id="submitBtn">Send Message <i class="bi bi-send"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <p>© 2025 <a href="#">MyBrand</a>. Built with ❤️ using HTML, CSS, Bootstrap, JS & jQuery.</p>
+  </footer>
+
+  <!-- ── Toast Notification ── -->
+  <div id="toast-box">
+    <div class="toast-msg" id="toastMsg">
+      <i class="bi bi-check-circle-fill"></i>
+      <span id="toastText">Message sent!</span>
+    </div>
+  </div>
+
+  <!-- ── Scroll to Top ── -->
+  <button id="scrollTop"><i class="bi bi-arrow-up"></i></button>
+
+  <!-- ── Scripts ── -->
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // ── 1. jQuery: Smooth scroll nav links ──
+    $('a.nav-link[href^="#"]').on('click', function(e) {
+      e.preventDefault();
+      const target = $(this).attr('href');
+      $('html, body').animate({ scrollTop: $(target).offset().top - 70 }, 600);
+    });
+
+    // ── 2. jQuery: Hero buttons ──
+    $('#heroBtn').on('click', function() {
+      $('html, body').animate({ scrollTop: $('#features').offset().top - 70 }, 600);
+    });
+    $('#learnMore').on('click', function() {
+      $('html, body').animate({ scrollTop: $('#faq').offset().top - 70 }, 600);
+    });
+
+    // ── 3. jQuery: Portfolio filter ──
+    $('.filter-btn').on('click', function() {
+      $('.filter-btn').removeClass('active');
+      $(this).addClass('active');
+      const filter = $(this).data('filter');
+      if (filter === 'all') {
+        $('.portfolio-item').fadeIn(300);
+      } else {
+        $('.portfolio-item').each(function() {
+          $(this).data('cat') === filter ? $(this).fadeIn(300) : $(this).fadeOut(200);
+        });
+      }
+    });
+
+    // ── 4. jQuery: Form validation & toast ──
+    function showToast(msg, success = true) {
+      $('#toastText').text(msg);
+      $('#toastMsg').css('background', success ? 'var(--primary)' : '#ef4444');
+      $('#toastMsg').fadeIn(300);
+      setTimeout(() => $('#toastMsg').fadeOut(400), 3000);
+    }
+
+    $('#submitBtn').on('click', function() {
+      const name  = $('#nameInput').val().trim();
+      const email = $('#emailInput').val().trim();
+      const msg   = $('#msgInput').val().trim();
+      if (!name || !email || !msg) {
+        showToast('⚠️ Please fill all fields!', false);
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showToast('⚠️ Enter a valid email!', false);
+        return;
+      }
+      $(this).html('Sending... <span class="spinner-border spinner-border-sm ms-1"></span>').prop('disabled', true);
+      setTimeout(() => {
+        showToast('✅ Message sent successfully!');
+        $('#nameInput, #emailInput, #msgInput').val('');
+        $('#submitBtn').html('Send Message <i class="bi bi-send"></i>').prop('disabled', false);
+      }, 1500);
+    });
+
+    // ── 5. JavaScript: Scroll-to-top button ──
+    window.addEventListener('scroll', () => {
+      const btn = document.getElementById('scrollTop');
+      btn.style.display = window.scrollY > 400 ? 'flex' : 'none';
+    });
+    document.getElementById('scrollTop').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // ── 6. JavaScript: Animated counters ──
+    let counted = false;
+    function runCounters() {
+      if (counted) return;
+      const section = document.querySelector('.counter-section');
+      const rect = section.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 100) {
+        counted = true;
+        document.querySelectorAll('.counter-num').forEach(el => {
+          const target = +el.dataset.target;
+          let count = 0;
+          const step = Math.ceil(target / 60);
+          const timer = setInterval(() => {
+            count = Math.min(count + step, target);
+            el.textContent = count + (target >= 100 ? '+' : '');
+            if (count >= target) clearInterval(timer);
+          }, 30);
+        });
+      }
+    }
+    window.addEventListener('scroll', runCounters);
+    runCounters();
+
+    // ── 7. JavaScript: Scroll fade-in animation ──
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.15 });
+    fadeEls.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
